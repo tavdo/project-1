@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ქართული ღვინოების კატალოგი — სრული მიკროზონებით</title>
+<meta name="description" content="ქართული ღვინოების კატალოგი — თეთრი, ქვევრი, წითელი და ნახევრად ტკბილი ღვინოები. მიკროზონები, არომატები, ვინტაჟები." />
+
+<!-- Google/Noto suggestion (optional) -->
+<link href="https://fonts.googleapis.com/css2?family= Noto+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#fbfbfb;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent:#8b5cf6;
+    --accent-2:#f97316;
+    --border: #e6e9ef;
+    --max-width:1100px;
+    --radius:12px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Noto Sans", DejaVu Sans, system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", Arial;
+    background:linear-gradient(180deg,var(--bg), #f7f8fb);
+    color:#111827;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px 16px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .wrapper{
+    width:100%;
+    max-width:var(--max-width);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .logo{
+    width:68px;
+    height:68px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),#06b6d4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:700;
+    font-size:26px;
+    box-shadow:0 6px 20px rgba(139,92,246,0.16);
+  }
+  h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:-0.2px;
+  }
+  p.lead{
+    margin:6px 0 0 0;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* Controls */
+  .controls{
+    display:flex;
+    gap:12px;
+    margin:18px 0 26px 0;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .search{
+    flex:1 1 320px;
+    display:flex;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:8px 10px;
+    gap:8px;
+    align-items:center;
+  }
+  .search input{
+    border:0;
+    outline:none;
+    font-size:15px;
+    width:100%;
+  }
+  .filters{
+    display:flex;
+    gap:8px;
+  }
+  .btn{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .btn.primary{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:white;
+    border:0;
+    box-shadow:0 6px 18px rgba(139,92,246,0.12);
+  }
+
+  /* Grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    align-items:stretch;
+  }
+  @media (max-width:980px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} .controls{flex-direction:column;align-items:stretch} }
+
+  /* Card */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:14px;
+    border:1px solid var(--border);
+    display:flex;
+    gap:12px;
+    box-shadow:0 8px 30px rgba(12,18,36,0.03);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(12,18,36,0.07) }
+
+  .thumb{
+    width:108px;
+    min-width:108px;
+    height:108px;
+    border-radius:8px;
+    background:linear-gradient(180deg,#f0f2fb,#ffffff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--border);
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .meta{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .meta-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .title{
+    font-weight:600;
+    margin:0;
+    font-size:15px;
+  }
+  .sub{
+    margin:3px 0 8px 0;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .tags{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    background:#f3f4f6;
+    color:#111827;
+    font-size:12px;
+    padding:6px 8px;
+    border-radius:8px;
+    border:1px solid var(--border);
+  }
+  .badge.type{ background:linear-gradient(90deg,#eef2ff,#fef3c7); font-weight:600; }
+  .badge.zone{ background:linear-gradient(90deg,#ecfeff,#f0f9ff); }
+
+  .desc{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.45;
+  }
+
+  footer{
+    margin-top:22px;
+    color:var(--muted);
+    font-size:13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  /* Print-friendly */
+  @media print{
+    body{background:white; padding:6mm}
+    .controls, .logo { display:none }
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .card{page-break-inside:avoid}
+  }
+
+  /* Modal */
+  .modal{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(2,6,23,0.6);
+    z-index:1200;
+  }
+  .modal.open{ display:flex; }
+  .modal .dialog{
+    background:white;
+    padding:16px;
+    border-radius:10px;
+    max-width:760px;
+    width:92%;
+    box-shadow:0 30px 60px rgba(12,18,36,0.3);
+  }
+  .modal .dialog img{ width:100%; height:auto; border-radius:8px }
+  .close{
+    margin-top:8px;
+    text-align:right;
+  }
+  .small-muted{ color:var(--muted); font-size:12px }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo">ღვ</div>
+      <div>
+        <h1>ქართული ღვინოების კატალოგი</h1>
+        <p class="lead">თეთრი, ქვევრი, წითელი და ნახევრად ტკბილი — სრული ინფორმაცია მიკროზონებით და არომატებით.</p>
+      </div>
+    </header>
+
+    <div class="controls" role="region" aria-label="search and filters">
+      <div class="search" aria-hidden="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="#9ca3af" stroke-width="1.6"></circle></svg>
+        <input id="searchInput" placeholder="ძიება — სახელი, ყურძენი, მიკროზონა..." aria-label="Search wines">
+      </div>
+
+      <div class="filters small-muted" role="toolbar" aria-label="filters">
+        <button class="btn" data-filter="all" title="ყველა">ყველა</button>
+        <button class="btn" data-filter="white" title="თეთრი და ქვევრის">თეთრი / ქვევრი</button>
+        <button class="btn" data-filter="red" title="წითელი">წითელი</button>
+        <button class="btn" data-filter="sweet" title="ნახევრად ტკბილი">ნახევრად ტკბილი</button>
+        <button class="btn primary" id="printBtn" title="Print / Save as PDF">Export PDF</button>
+      </div>
+    </div>
+
+    <main>
+      <section class="grid" id="catalog">
+        <!-- Each card: data-type (white/red/sweet), data-zone -->
+        
+        <!-- 1 -->
+        <article class="card" data-type="white" data-zone="ათენი / მუხრანის არეალი">
+          <div class="thumb" role="img" aria-label="Varga — გორული მწვანე">Varga</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Varga — გორული მწვანე</h3>
+                <div class="sub">ქართლი — ყურძენი: გორული მწვანე</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ათენი / მუხრანი</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი. <br>
+              <strong>არომატები:</strong> მწვანე ვაშლი, ციტრუსი, თეთრი ყვავილები, მსუბუქი ბალახოვანი ნოტები. <br>
+              <em class="small-muted">მახასიათებელი: კრიალა, მაღალმჟავიანი.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card" data-type="white" data-zone="ქარდენახის ზონა">
+          <div class="thumb">Twins</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Twins Qvevri — ხიხვი</h3>
+                <div class="sub">კახეთი — ყურძენი: ხიხვი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ქარდენახი</div>
+                <div class="badge">ვინტაჟი: 2019–2022</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ქვევრის ქარვისფერი. <br>
+              <strong>არომატები:</strong> გარგარი, ხმელი ხილი, თაფლი, ყვავილოვანი ტონები. <br>
+              <em class="small-muted">მახასიათებელი: ხანგრძლივი მაკერაცია, ტანინიანი სტრუქტურა.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card" data-type="white" data-zone="მუკუზანის რეგიონი">
+          <div class="thumb">Satr</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Satrapezo 10 Qvevri</h3>
+                <div class="sub">კახეთი — ყურძენი: რქაწითელი (ქვევრი)</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: მუკუზანის რეგიონი (ზოგადი)</div>
+                <div class="badge">ვინტაჟი: 2017–2021</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> პრემიუმ ქვევრის ქარვისფერი. <br>
+              <strong>არომატები:</strong> კაკალი, ხმელი გარგარი, ჩაი, თაფლი. <br>
+              <em class="small-muted">მახასიათებელი: 10-თვიანი კანის კონტაქტი, კომპლექსური სტრუქტურა.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card" data-type="white" data-zone="მუხრანის მამული">
+          <div class="thumb">CM W</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Chateau Mukhrani — Reserve Royal (White)</h3>
+                <div class="sub">ქართლი — მუხრანის მამული</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: მუხრანის მამული</div>
+                <div class="badge">ვინტაჟი: 2016–2022</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი (რეზერვი). <br>
+              <strong>არომატები:</strong> მსხალი, ვაშლი, ვანილი (თუ მუხაშია დაძველებული). <br>
+              <em class="small-muted">მახასიათებელი: დაბალანსებული მჟავიანობა, ელეგანტური სტრუქტურა.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card" data-type="white" data-zone="მუხრანის მამული">
+          <div class="thumb">Chard</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Chateau Mukhrani — Chardonnay</h3>
+                <div class="sub">ქართლი — ყურძენი: შარდონე</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: მუხრანის მამული</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი. <br>
+              <strong>არომატები:</strong> მსხალი, ვაშლი, მსუბუქი ვანილის და კარაქის ტონები. <br>
+              <em class="small-muted">მახასიათებელი: ელეგანტური და დაბალანსებული მჟავიანობა.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card" data-type="white" data-zone="მანავის PDO">
+          <div class="thumb">Badg</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Badagoni — მანავი</h3>
+                <div class="sub">კახეთი — მიკროზონა: მანავი PDO</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: მანავი</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი. <br>
+              <strong>არომატები:</strong> ციტრუსი, მსხალი, ატამი, ნუშის ტონები. <br>
+              <em class="small-muted">მახასიათებელი: რბილი და არომატული.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card" data-type="white" data-zone="შილდა">
+          <div class="thumb">Chel</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Chelti — ხიხვი</h3>
+                <div class="sub">კახეთი — მიკროზონა: შილდა</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: შილდა</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი. <br>
+              <strong>არომატები:</strong> გარგარი, ნესვი, ყვავილები. <br>
+              <em class="small-muted">მახასიათებელი: ხილისი და მსუბუქი დაბოლოება.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card" data-type="white" data-zone="კონდოლის ვენახები">
+          <div class="thumb">Kond</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Kondoli — მწვანე & ქისი</h3>
+                <div class="sub">კახეთი — მიკროზონა: კონდოლის ვენახები</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: კონდოლი (პრემიუმ)</div>
+                <div class="badge">ვინტაჟი: 2019–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი (პრემიუმ ბლენდი). <br>
+              <strong>არომატები:</strong> ატამი, ტროპიკული ხილი, ციტრუსი, ყვავილები. <br>
+              <em class="small-muted">მახასიათებელი: ძლიერად არომატული და ინტენსიური.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card" data-type="white" data-zone="ობჩა–ყვალითი">
+          <div class="thumb">Mran</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — ცოლიკოური</h3>
+                <div class="sub">იმერეთი — მიკროზონა: ობჩა–ყვალითი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ობჩა–ყვალითი</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი. <br>
+              <strong>არომატები:</strong> მწვანე ტყემალი, თხილი, ციტრუსი. <br>
+              <em class="small-muted">მახასიათებელი: მაღალი მინერალობა, გამაგრილებელი.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="card" data-type="white" data-zone="წინანდლის PDO">
+          <div class="thumb">Tsin</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — წინანდალი</h3>
+                <div class="sub">კახეთი — მიკროზონა: წინანდალი PDO</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: წინანდალი PDO</div>
+                <div class="badge">ვინტაჟი: 2019–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი თეთრი. <br>
+              <strong>არომატები:</strong> ციტრუსი, მწვანე ვაშლი, ყვავილები. <br>
+              <em class="small-muted">მახასიათებელი: კლასიკური ქართული თეთრი ბლენდია.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="card" data-type="sweet" data-zone="ალაზნის ველი">
+          <div class="thumb">Badg W</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Badagoni — ალაზნის ველი (თეთრი)</h3>
+                <div class="sub">კახეთი — მიკროზონა: ალაზნის ველი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ალაზნის ველი</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ნახევრად ტკბილი თეთრი. <br>
+              <strong>არომატები:</strong> მსხალი, ატამი, თაფლი. <br>
+              <em class="small-muted">მახასიათებელი: რბილი, მარტივად სასმელი.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="card" data-type="sweet" data-zone="ტვიშის PDO">
+          <div class="thumb">Tvsh</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — ტვიში</h3>
+                <div class="sub">რაჭა–ლეჩხუმი — მიკროზონა: ტვიშის PDO</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ტვიში PDO</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ნახევრად ტკბილი თეთრი. <br>
+              <strong>არომატები:</strong> ტროპიკული ხილი, ატამი, ციტრუსი. <br>
+              <em class="small-muted">მახასიათებელი: ბუნებრივი სიტკბო, კარგი ჰარმონია მჟავიანობასთან.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13 -->
+        <article class="card" data-type="red" data-zone="სხვადასხვა კახეთის ვენახები">
+          <div class="thumb">Sapr</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — საფერავი</h3>
+                <div class="sub">კახეთი — მიკროზონა: სხვადასხვა ვენახები</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: სხვადასხვა კახეთი</div>
+                <div class="badge">ვინტაჟი: 2019–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი. <br>
+              <strong>არომატები:</strong> შავი მოცხარი, ალუბალი, ქლიავი, სანელებლები. <br>
+              <em class="small-muted">მახასიათებელი: ღრმა ფერი და ძლიერი ტანინები.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14 -->
+        <article class="card" data-type="red" data-zone="თელავის რეგიონი">
+          <div class="thumb">CabS</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — კაბერნე–საფერავი</h3>
+                <div class="sub">კახეთი — მიკროზონა: თელავი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: თელავი</div>
+                <div class="badge">ვინტაჟი: 2018–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი ბლენდი. <br>
+              <strong>არომატები:</strong> შავი ხილი, მუხა, ვანილი, სანელებლები. <br>
+              <em class="small-muted">მახასიათებელი: სტრუქტურული და კარგად ბალანსირებული.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 15 -->
+        <article class="card" data-type="red" data-zone="მუკუზანის PDO">
+          <div class="thumb">Muk</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — მუკუზანი</h3>
+                <div class="sub">კახეთი — მიკროზონა: მუკუზანის PDO</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: მუკუზანი PDO</div>
+                <div class="badge">ვინტაჟი: 2017–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მუხაში დაძველებული მშრალი წითელი. <br>
+              <strong>არომატები:</strong> მაყვალი, მუხა, შოკოლადი. <br>
+              <em class="small-muted">მახასიათებელი: პრემიუმ საფერავი, შესრულებული ღრმა სტრუქტურით.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 16 -->
+        <article class="card" data-type="red" data-zone="კონდოლი">
+          <div class="thumb">KondR</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Kondoli — საფერავი–მერლო</h3>
+                <div class="sub">კახეთი — მიკროზონა: კონდოლი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: კონდოლი</div>
+                <div class="badge">ვინტაჟი: 2018–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი. <br>
+              <strong>არომატები:</strong> შავი ალუბალი, ქლიავი, სანელებლები. <br>
+              <em class="small-muted">მახასიათებელი: რბილი ტანინები, ელეგანტური ბლენდი.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 17 -->
+        <article class="card" data-type="red" data-zone="კონდოლის პრემიუმ ზონა">
+          <div class="thumb">KondS</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Kondoli — საფერავი</h3>
+                <div class="sub">კახეთი — მიკროზონა: კონდოლის პრემიუმ ზონა</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: კონდოლის პრემიუმ ზონა</div>
+                <div class="badge">ვინტაჟი: 2017–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი. <br>
+              <strong>არომატები:</strong> შავი ხილი, შოკოლადი, მუხა. <br>
+              <em class="small-muted">მახასიათებელი: კონცენტრირებული და სრული სხეული.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 18 -->
+        <article class="card" data-type="red" data-zone="ალაზნის ველი">
+          <div class="thumb">BadgK</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Badagoni Kosher — საფერავი</h3>
+                <div class="sub">კახეთი — მიკროზონა: ალაზნის ველი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ალაზნის ველი</div>
+                <div class="badge">ვინტაჟი: 2019–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი (კოშერ). <br>
+              <strong>არომატები:</strong> მაყვალი, სანელებლები, ლიკორი. <br>
+              <em class="small-muted">მახასიათებელი: ელეგანტური და მსუბუქი ტექსტურა.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 19 -->
+        <article class="card" data-type="red" data-zone="მუხრანის მამული">
+          <div class="thumb">CM R</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Chateau Mukhrani — Reserve Royal (Red)</h3>
+                <div class="sub">ქართლი — მიკროზონა: მუხრანის მამული</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: მუხრანის მამული</div>
+                <div class="badge">ვინტაჟი: 2016–2022</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი რეზერვი. <br>
+              <strong>არომატები:</strong> შავი ალუბალი, მუხა, ვანილი, თამბაქო. <br>
+              <em class="small-muted">მახასიათებელი: მუხაში დაძველებული, პრემიუმ სტრუქტურა.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 20 -->
+        <article class="card" data-type="red" data-zone="შილდა / ჩელტის მამული">
+          <div class="thumb">CheR</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Chelti — Heritage Saperavi</h3>
+                <div class="sub">კახეთი — მიკროზონა: შილდა / ჩელტი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: შილდა / ჩელტი</div>
+                <div class="badge">ვინტაჟი: 2017–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი (მუხაში დაძველებული). <br>
+              <strong>არომატები:</strong> მუქი კენკრა, მუხა, შოკოლადი. <br>
+              <em class="small-muted">მახასიათებელი: ძლიერი სხეული, ხანგრძლივი დაბოლოება.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 21 -->
+        <article class="card" data-type="red" data-zone="თელავის რეგიონი">
+          <div class="thumb">Gle</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Glekhuri — ქვევრის საფერავი</h3>
+                <div class="sub">კახეთი — მიკროზონა: თელავის რეგიონი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: თელავი</div>
+                <div class="badge">ვინტაჟი: 2018–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ქვევრის წითელი. <br>
+              <strong>არომატები:</strong> მაყვალი, მიწიერი და ბალახოვანი ნოტები. <br>
+              <em class="small-muted">მახასიათებელი: ტრადიციული ქვევრის სტილი და ტანინები.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 22 -->
+        <article class="card" data-type="red" data-zone="მუხრანი / ათენი">
+          <div class="thumb">VargR</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Varga — შავკაპიტო</h3>
+                <div class="sub">ქართლი — მიკროზონა: მუხრანი / ათენი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: მუხრანი / ათენი</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> მშრალი წითელი. <br>
+              <strong>არომატები:</strong> ალუბალი, ბროწეული, სანელებლები. <br>
+              <em class="small-muted">მახასიათებელი: მსუბუქი–საშუალო სხეული.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 23 -->
+        <article class="card" data-type="sweet" data-zone="ქინძმარაული PDO (ყვარელი)">
+          <div class="thumb">Kindz</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — ქინძმარაული</h3>
+                <div class="sub">კახეთი — მიკროზონა: ქინძმარაულის PDO (ყვარელი)</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ქინძმარაული PDO</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ნახევრად ტკბილი წითელი. <br>
+              <strong>არომატები:</strong> მაყვალი, ალუბალი, მურაბის ტონები. <br>
+              <em class="small-muted">მახასიათებელი: ბუნებრივად ტკბილი, მსუბუქი ტექსტურა.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 24 -->
+        <article class="card" data-type="sweet" data-zone="ლეჩხუმ–სამეგრელო">
+          <div class="thumb">Oj</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — ოჯალეში</h3>
+                <div class="sub">სამეგრელო — მიკროზონა: ლეჩხუმ–სამეგრელო</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ლეჩხუმ–სამეგრელო</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ნახევრად ტკბილი წითელი. <br>
+              <strong>არომატები:</strong> მარწყვი, ჟოლო, ვარდი. <br>
+              <em class="small-muted">მახასიათებელი: მსუბუქი, არომატული და საკომბინაციო.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 25 -->
+        <article class="card" data-type="sweet" data-zone="ალაზნის ველი">
+          <div class="thumb">BadgR</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Badagoni — ალაზნის ველი (წითელი)</h3>
+                <div class="sub">კახეთი — მიკროზონა: ალაზნის ველი</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ალაზნის ველი</div>
+                <div class="badge">ვინტაჟი: 2020–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ნახევრად ტკბილი წითელი. <br>
+              <strong>არომატები:</strong> ალუბალი, მაყვალი, ქლიავი. <br>
+              <em class="small-muted">მახასიათებელი: ძალიან რბილი და სასიამოვნო ადამიანისთვის.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- 26 -->
+        <article class="card" data-type="sweet" data-zone="ხვანჭკარას PDO">
+          <div class="thumb">Khv</div>
+          <div class="meta">
+            <div class="meta-top">
+              <div>
+                <h3 class="title">Marani — ხვანჭკარა</h3>
+                <div class="sub">რაჭა — მიკროზონა: ხვანჭკარას PDO</div>
+              </div>
+              <div class="tags">
+                <div class="badge zone">მიკროზონა: ხვანჭკარა PDO</div>
+                <div class="badge">ვინტაჟი: 2019–2023</div>
+              </div>
+            </div>
+            <div class="desc">
+              <strong>ტიპი:</strong> ნახევრად ტკბილი წითელი. <br>
+              <strong>არომატები:</strong> ჟოლო, ალუბალი, წითელი კენკრა. <br>
+              <em class="small-muted">მახასიათებელი: ბუნებრივი სიტკბო და რბილი ტექსტურა.</em>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer>
+      <div>დამზადებულია — შაბლონი: ქართული ღვინოები • ყველა მიკროზონა დატოვებულია</div>
+      <div class="small-muted">შეგიძლია დააჭირო „Export PDF“ ან გამოიყენო ბრაუზერის Print</div>
+    </footer>
+  </div>
+
+  <!-- Modal for images (placeholder) -->
+  <div class="modal" id="modal">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div id="modalTitle" style="font-weight:600;margin-bottom:8px">Wine image</div>
+      <img id="modalImg" src="" alt="">
+      <div class="close"><button class="btn" id="closeModal">Close</button></div>
+    </div>
+  </div>
+
+<script>
+  // Simple search + filter
+  const searchInput = document.getElementById('searchInput');
+  const catalog = document.getElementById('catalog');
+  const items = Array.from(catalog.querySelectorAll('.card'));
+  const filterButtons = document.querySelectorAll('[data-filter]');
+  const printBtn = document.getElementById('printBtn');
+
+  function normalize(s){ return (s||'').toString().toLowerCase(); }
+
+  function applySearchFilter(){
+    const q = normalize(searchInput.value.trim());
+    items.forEach(card=>{
+      const title = normalize(card.querySelector('.title').textContent);
+      const desc = normalize(card.querySelector('.desc').textContent);
+      const zone = normalize(card.dataset.zone);
+      const type = card.dataset.type || '';
+      const matches = (!q) || title.includes(q) || desc.includes(q) || zone.includes(q) || type.includes(q);
+      card.style.display = matches ? '' : 'none';
+    });
+  }
+
+  searchInput.addEventListener('input', applySearchFilter);
+
+  // category filter
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const f = btn.dataset.filter;
+      filterButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      if(f === 'all'){ items.forEach(i=> i.style.display=''); return; }
+      items.forEach(i=>{
+        i.style.display = (i.dataset.type === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // modal (for thumbnails - placeholder)
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  const closeModal = document.getElementById('closeModal');
+
+  catalog.addEventListener('click', (e)=>{
+    const card = e.target.closest('.card');
+    if(!card) return;
+    // if you have images, set their URL here; demo uses placeholder text
+    const title = card.querySelector('.title').textContent;
+    modalImg.src = ''; // set to actual image path if available
+    document.getElementById('modalTitle').textContent = title;
+    modal.classList.add('open');
+  });
+  closeModal.addEventListener('click', ()=> modal.classList.remove('open'));
+  modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('open') });
+
+  // print button
+  printBtn.addEventListener('click', ()=> window.print());
+
+  // keyboard accessible: ESC closes modal
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') modal.classList.remove('open') });
+</script>
+</body>
+</html>
